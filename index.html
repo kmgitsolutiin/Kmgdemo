@@ -1,3 +1,250 @@
+<!doctype html>
+<html lang="bn" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%232f7a4f'/%3E%3Ctext x='50' y='62' font-size='44' text-anchor='middle' fill='white' font-family='Arial,sans-serif'%3EGG%3C/text%3E%3C/svg%3E">
+  <script>document.documentElement.className=document.documentElement.className.replace('no-js','js');</script>
+  <meta name="description" content="DEMO PROJECT by KMG IT Solutions - sample health & beauty ordering page. Not a real client.">
+  <title>GreenGlow Demo | KMG IT Solutions</title>
+  <style>
+/* DEMO PROJECT by KMG IT Solutions - sample business, not a real client */
+:root{--bg:#fbfdf9;--surface:#ffffff;--alt:#f2f8f1;--text:#1f2a1f;--muted:#5c6a5c;--brand:#2f7a4f;--brand2:#e67e45;--line:#dbe7d8;--radius:14px;--shadow:0 6px 20px rgba(31,42,31,.06)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.5;color:var(--text);background:var(--bg);overflow-x:hidden}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important}}
+img,svg{max-width:100%;height:auto;display:block}a{color:var(--brand)}a:hover{text-decoration:none}
+.container{width:min(1120px,calc(100% - 32px));margin:0 auto}.section{padding:56px 0}.alt{background:var(--alt)}
+.skip-link{position:absolute;left:-9999px;top:auto}.skip-link:focus{left:12px;top:12px;background:#fff;padding:10px 14px;z-index:999;border:2px solid var(--brand);border-radius:8px}
+.demo-banner{background:#fff6d8;color:#5a4300;text-align:center;padding:10px 12px;font-size:14px;border-bottom:1px solid #ecdca3}
+.site-header{position:sticky;top:0;background:rgba(251,253,249,.96);border-bottom:1px solid var(--line);z-index:50;backdrop-filter:blur(6px)}
+.nav-wrap{display:flex;align-items:center;gap:14px;min-height:68px;padding:10px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--brand),#7abf8a);color:#fff;display:grid;place-items:center;font-weight:800}
+.brand-name{font-weight:800}.brand-sub{font-size:12px;color:var(--muted)}.sample-tag{font-size:11px;background:#fff0e8;color:#a44e1f;padding:2px 6px;border-radius:999px;margin-left:4px}
+.main-nav{display:flex;gap:14px;flex:1;justify-content:center;flex-wrap:wrap}.main-nav a{color:var(--text);text-decoration:none;font-weight:600;font-size:14px;padding:8px 4px}.main-nav a:hover{color:var(--brand)}
+.lang-switch{display:flex;gap:6px}.lang-btn{border:1px solid var(--line);background:#fff;color:var(--text);padding:8px 10px;border-radius:8px;cursor:pointer;font-weight:700;font-size:13px}
+.lang-btn.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.menu-toggle{display:none;margin-left:auto;border:1px solid var(--line);background:#fff;padding:8px 12px;border-radius:8px;font-size:20px}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}.eyebrow{color:var(--brand);font-weight:700;margin:0 0 8px;font-size:14px}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.15;margin:0 0 14px}h2{font-size:clamp(24px,4vw,34px);line-height:1.2;margin:0 0 12px}h3{margin:0 0 8px;font-size:20px}
+.lead{font-size:18px;color:#334233;max-width:700px}.section-lead{color:var(--muted);margin-top:0}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}.btn{display:inline-block;padding:13px 18px;border-radius:10px;text-decoration:none;font-weight:700;border:1px solid transparent;cursor:pointer;font-size:15px}
+.btn.primary{background:var(--brand);color:#fff}.btn.primary:hover{background:#26653f}.btn.secondary{background:#fff;color:var(--brand);border-color:#b9d7c3}
+.btn.small{padding:10px 14px;font-size:14px;background:var(--brand);color:#fff}
+.trust-note{font-size:14px;color:var(--muted)}
+.hero-card,.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.mock-phone{padding:20px}.mock-top{font-weight:700;margin-bottom:12px;color:var(--brand)}.mock-msg{background:#f3f7f2;padding:12px 14px;border-radius:12px;margin-bottom:10px;font-size:14px}
+.mock-msg.owner{background:#e9f7ee;margin-left:20px}
+.cards{display:grid;gap:18px}.cards.three{grid-template-columns:repeat(3,1fr)}.card{padding:20px}.icon{font-size:28px;margin-bottom:8px}
+.product-visual{background:#f7fbf6;border-radius:12px;padding:14px;display:grid;place-items:center;margin-bottom:12px;min-height:150px}
+.pill{display:inline-block;background:#fff0e8;color:#a44e1f;font-size:12px;font-weight:800;padding:4px 8px;border-radius:999px;margin-bottom:8px}
+.price{font-size:22px;font-weight:800;color:var(--brand);margin:0 0 8px}.muted{color:var(--muted);font-size:13px;font-weight:500}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}.checklist{padding-left:18px}.checklist li{margin:8px 0}
+.note-card{background:#fffdf6}.contact-cards{display:grid;gap:12px;margin:16px 0}.contact-card{display:flex;justify-content:space-between;gap:12px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--text)}
+.contact-card:hover{border-color:#9dc7aa}
+.form label{display:block;margin:12px 0 0;font-weight:600}.form label:first-of-type{margin-top:0}.form input,.form select,.form textarea{width:100%;margin-top:6px;padding:12px;border:1px solid #cfdccc;border-radius:10px;font:inherit;background:#fff}
+.form input:focus,.form select:focus,.form textarea:focus,.btn:focus,.lang-btn:focus,.menu-toggle:focus,.main-nav a:focus,.contact-card:focus,.float-btn:focus{outline:3px solid #bfe3ca;outline-offset:2px}
+.field-error{min-height:1.1em;margin:4px 0 0;font-size:13px;color:#b42318}.field-error:empty{min-height:0;margin:0}
+.input-invalid{border-color:#d92d20 !important;background:#fff8f8}
+.demo-form-note{margin:14px 0 10px;padding:10px 12px;background:#fff8e6;border:1px solid #ecdca3;border-radius:10px;font-size:13px;color:#5a4300}
+.nojs-form-fallback{margin:0 0 14px;padding:14px;border:1px solid #ecdca3;background:#fff8e6;border-radius:10px;color:#5a4300;font-size:14px}
+.nojs-form-fallback p{margin:0 0 8px}.nojs-form-fallback p:last-child{margin-bottom:0}.nojs-links a{font-weight:700}
+.privacy-note{margin:0 0 12px;padding:10px 12px;background:#f3f8f2;border:1px solid #dbe7d8;border-radius:10px;font-size:13px;color:#334233}
+.no-js #demoOrderForm,.no-js .privacy-note{display:none}
+.no-js .menu-toggle{display:none !important}
+.form-msg{min-height:1.2em;color:var(--brand);font-weight:600;margin:8px 0 0}.form-msg.error{color:#b42318}
+.footer{padding:28px 0 90px;border-top:1px solid var(--line);background:#f8fbf7}.footer p{margin:6px 0}.footer-inner{text-align:center}
+.floating-cta{position:fixed;right:14px;bottom:14px;display:flex;flex-direction:column;gap:10px;z-index:60}
+.float-btn{padding:12px 16px;border-radius:999px;color:#fff;text-decoration:none;font-weight:800;box-shadow:0 8px 20px rgba(0,0,0,.15);text-align:center}
+.float-btn.wa{background:#1f8f4e}.float-btn.msg{background:#1877f2}
+@media (max-width:900px){.hero-grid,.cards.three,.two-col{grid-template-columns:1fr}.main-nav{display:none;width:100%;order:5;flex-direction:column;align-items:flex-start;background:#fff;padding:8px 0}.main-nav.open{display:flex}.menu-toggle{display:inline-block}.no-js .main-nav{display:flex !important}.no-js .menu-toggle{display:none !important}}
+@media (max-width:520px){.section{padding:40px 0}.hero-actions{flex-direction:column;align-items:stretch}.btn{text-align:center}.contact-card{flex-direction:column}.floating-cta{left:14px;right:14px;flex-direction:row}.float-btn{flex:1}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-en="Skip to content" data-bn="কনটেন্টে যান">কনটেন্টে যান</a>
+  <noscript><div class="demo-banner" role="note">JavaScript is off. Language switch and demo form feedback need JavaScript. / JavaScript বন্ধ আছে। ভাষা পরিবর্তন ও ডেমো ফর্ম মেসেজের জন্য JavaScript দরকার।</div></noscript>
+  <div class="demo-banner" role="note">
+    <strong>DEMO PROJECT by KMG IT Solutions</strong> — sample business, not a real client. / নমুনা ব্যবসা, বাস্তব ক্লায়েন্ট নয়।
+  </div>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">GG</div>
+        <div>
+          <div class="brand-name">GreenGlow <span class="sample-tag">SAMPLE</span></div>
+          <div class="brand-sub" data-en="Health & Beauty (Demo)" data-bn="হেলথ ও বিউটি (ডেমো)">হেলথ ও বিউটি (ডেমো)</div>
+        </div>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="মেনু খুলুন" data-en-label-open="Open menu" data-bn-label-open="মেনু খুলুন" data-en-label-close="Close menu" data-bn-label-close="মেনু বন্ধ করুন">☰</button>
+      <nav id="mainNav" class="main-nav" aria-label="প্রধান নেভিগেশন" data-en-label="Main navigation" data-bn-label="প্রধান নেভিগেশন">
+        <a href="#home" data-en="Home" data-bn="হোম">হোম</a>
+        <a href="#services" data-en="Products" data-bn="পণ্য">পণ্য</a>
+        <a href="#about" data-en="About" data-bn="আমাদের">আমাদের</a>
+        <a href="#contact" data-en="Contact / Order" data-bn="যোগাযোগ / অর্ডার">যোগাযোগ / অর্ডার</a>
+      </nav>
+      <div class="lang-switch" aria-label="ভাষা পরিবর্তন" data-en-label="Language switch" data-bn-label="ভাষা পরিবর্তন">
+        <button class="lang-btn active" data-lang="bn" aria-pressed="true">বাংলা</button>
+        <button class="lang-btn" data-lang="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="home" class="hero section">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow" data-en="Dhaka home-based beauty & wellness seller (SAMPLE)" data-bn="ঢাকার হোম-বেসড বিউটি ও ওয়েলনেস সেলার (স্যাম্পল)">ঢাকার হোম-বেসড বিউটি ও ওয়েলনেস সেলার (স্যাম্পল)</p>
+          <h1 data-en="Simple product page. Easy orders by WhatsApp." data-bn="সহজ প্রোডাক্ট পেজ। WhatsApp-এ সহজ অর্ডার।">সহজ প্রোডাক্ট পেজ। WhatsApp-এ সহজ অর্ডার।</h1>
+          <p class="lead" data-en="This is a DEMO PROJECT by KMG IT Solutions showing how a Facebook-based health & beauty seller can display products clearly and receive order messages faster." data-bn="এটি KMG IT Solutions-এর একটি DEMO PROJECT। Facebook-ভিত্তিক health & beauty সেলার কীভাবে পণ্য সুন্দরভাবে দেখাতে পারে এবং দ্রুত অর্ডার মেসেজ পেতে পারে তা দেখানো হয়েছে।">এটি KMG IT Solutions-এর একটি DEMO PROJECT। Facebook-ভিত্তিক health & beauty সেলার কীভাবে পণ্য সুন্দরভাবে দেখাতে পারে এবং দ্রুত অর্ডার মেসেজ পেতে পারে তা দেখানো হয়েছে।</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#contact" data-en="Go to order form (Demo)" data-bn="অর্ডার ফর্মে যান (ডেমো)">অর্ডার ফর্মে যান (ডেমো)</a>
+            <a class="btn secondary" href="#services" data-en="See sample products" data-bn="স্যাম্পল পণ্য দেখুন">স্যাম্পল পণ্য দেখুন</a>
+          </div>
+          <p class="trust-note" data-en="Sample products only. No real sales claims. No real testimonials." data-bn="শুধু স্যাম্পল পণ্য। কোনো বাস্তব বিক্রির দাবি নেই। কোনো বাস্তব প্রশংসা নেই।">শুধু স্যাম্পল পণ্য। কোনো বাস্তব বিক্রির দাবি নেই। কোনো বাস্তব প্রশংসা নেই।</p>
+        </div>
+        <div class="hero-card" aria-label="Sample order preview">
+          <div class="mock-phone">
+            <div class="mock-top">WhatsApp Order (Sample)</div>
+            <div class="mock-msg">Hi, I want to order:<br><strong>Herbal Face Glow Serum (SAMPLE)</strong><br>Qty: 1<br>Name: Rahima (SAMPLE)<br>Address: Sample Address, Your City (SAMPLE)</div>
+            <div class="mock-msg owner">Thank you! We will confirm delivery details. (Demo)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" aria-label="Benefits">
+      <div class="container">
+        <h2 data-en="What this demo shows" data-bn="এই ডেমোতে যা দেখানো হয়েছে">এই ডেমোতে যা দেখানো হয়েছে</h2>
+        <div class="cards three">
+          <article class="card"><div class="icon">🛍️</div><h3 data-en="Clear products" data-bn="পরিষ্কার পণ্য">পরিষ্কার পণ্য</h3><p data-en="Customers can see product name, price, and details in one place." data-bn="কাস্টমার এক জায়গায় পণ্যের নাম, দাম ও বিবরণ দেখতে পারে।">কাস্টমার এক জায়গায় পণ্যের নাম, দাম ও বিবরণ দেখতে পারে।</p></article>
+          <article class="card"><div class="icon">💬</div><h3 data-en="Easy order button" data-bn="সহজ অর্ডার বাটন">সহজ অর্ডার বাটন</h3><p data-en="WhatsApp/Messenger buttons reduce back-and-forth messages." data-bn="WhatsApp/Messenger বাটন বারবার মেসেজের ঝামেলা কমায়।">WhatsApp/Messenger বাটন বারবার মেসেজের ঝামেলা কমায়।</p></article>
+          <article class="card"><div class="icon">📱</div><h3 data-en="Mobile-first" data-bn="মোবাইল-ফ্রেন্ডলি">মোবাইল-ফ্রেন্ডলি</h3><p data-en="Designed for phone users, simple and fast to read." data-bn="ফোন ব্যবহারকারীদের জন্য সহজ ও দ্রুত পড়ার মতো ডিজাইন।">ফোন ব্যবহারকারীদের জন্য সহজ ও দ্রুত পড়ার মতো ডিজাইন।</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section">
+      <div class="container">
+        <p class="eyebrow" data-en="Sample products / স্যাম্পল পণ্য" data-bn="স্যাম্পল পণ্য / Sample products">স্যাম্পল পণ্য / Sample products</p>
+        <h2 data-en="Products / Menu (SAMPLE)" data-bn="পণ্য / মেনু (স্যাম্পল)">পণ্য / মেনু (স্যাম্পল)</h2>
+        <p class="section-lead" data-en="These are fake sample products for demo only. Not real inventory, not real offers." data-bn="এগুলো শুধু ডেমোর জন্য স্যাম্পল পণ্য। বাস্তব স্টক বা বাস্তব অফার নয়।">এগুলো শুধু ডেমোর জন্য স্যাম্পল পণ্য। বাস্তব স্টক বা বাস্তব অফার নয়।</p>
+        <div class="cards three products">
+          <article class="card product">
+            <div class="product-visual svg-a" aria-hidden="true">
+              <svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Sample skincare illustration"><circle cx="60" cy="60" r="52" fill="#e8f5ec"/><rect x="45" y="30" width="30" height="58" rx="10" fill="#7abf8a"/><rect x="49" y="24" width="22" height="10" rx="4" fill="#4f8f63"/><circle cx="60" cy="62" r="8" fill="#f6fff8"/></svg>
+            </div>
+            <div class="pill">SAMPLE</div>
+            <h3 data-en="Herbal Face Glow Serum (SAMPLE)" data-bn="হারবাল ফেস গ্লো সিরাম (স্যাম্পল)">হারবাল ফেস গ্লো সিরাম (স্যাম্পল)</h3>
+            <p class="price">BDT 450 <span class="muted" data-en="(sample price)" data-bn="(স্যাম্পল মূল্য)">(স্যাম্পল মূল্য)</span></p>
+            <p data-en="Sample skincare item for demo. Replace with real product details before real use." data-bn="ডেমোর জন্য স্যাম্পল স্কিনকেয়ার পণ্য। বাস্তব ব্যবহারের আগে আসল তথ্য দিন।">ডেমোর জন্য স্যাম্পল স্কিনকেয়ার পণ্য। বাস্তব ব্যবহারের আগে আসল তথ্য দিন।</p>
+            <a class="btn small" href="https://wa.me/8801747905301?text=I%20want%20to%20order%20Herbal%20Face%20Glow%20Serum%20(SAMPLE)" target="_blank" rel="noopener" data-en="Order (Sample)" data-bn="অর্ডার (স্যাম্পল)">অর্ডার (স্যাম্পল)</a>
+          </article>
+          <article class="card product">
+            <div class="product-visual svg-b" aria-hidden="true">
+              <svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Sample hair oil illustration"><circle cx="60" cy="60" r="52" fill="#fff4df"/><path d="M50 28h20v10l8 14v34a10 10 0 0 1-10 10H52a10 10 0 0 1-10-10V52l8-14z" fill="#d9a24a"/><rect x="52" y="20" width="16" height="10" rx="3" fill="#8a5a1f"/></svg>
+            </div>
+            <div class="pill">SAMPLE</div>
+            <h3 data-en="Nourishing Hair Oil (SAMPLE)" data-bn="নরিশিং হেয়ার অয়েল (স্যাম্পল)">নরিশিং হেয়ার অয়েল (স্যাম্পল)</h3>
+            <p class="price">BDT 390 <span class="muted" data-en="(sample price)" data-bn="(স্যাম্পল মূল্য)">(স্যাম্পল মূল্য)</span></p>
+            <p data-en="Sample hair care item for demo. Replace with real product details before real use." data-bn="ডেমোর জন্য স্যাম্পল হেয়ার কেয়ার পণ্য। বাস্তব ব্যবহারের আগে আসল তথ্য দিন।">ডেমোর জন্য স্যাম্পল হেয়ার কেয়ার পণ্য। বাস্তব ব্যবহারের আগে আসল তথ্য দিন।</p>
+            <a class="btn small" href="https://wa.me/8801747905301?text=I%20want%20to%20order%20Nourishing%20Hair%20Oil%20(SAMPLE)" target="_blank" rel="noopener" data-en="Order (Sample)" data-bn="অর্ডার (স্যাম্পল)">অর্ডার (স্যাম্পল)</a>
+          </article>
+          <article class="card product">
+            <div class="product-visual svg-c" aria-hidden="true">
+              <svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Sample herbal tea illustration"><circle cx="60" cy="60" r="52" fill="#eef7ea"/><path d="M35 45h38v28a16 16 0 0 1-16 16H51a16 16 0 0 1-16-16z" fill="#8fb36a"/><path d="M73 50h8a10 10 0 0 1 0 20h-8" fill="none" stroke="#6f8f52" stroke-width="4"/><path d="M50 35c0-5 6-5 6-10M60 35c0-5 6-5 6-10" stroke="#7aa36a" stroke-width="3" fill="none"/></svg>
+            </div>
+            <div class="pill">SAMPLE</div>
+            <h3 data-en="Herbal Tea Blend (SAMPLE)" data-bn="হারবাল টি ব্লেন্ড (স্যাম্পল)">হারবাল টি ব্লেন্ড (স্যাম্পল)</h3>
+            <p class="price">BDT 320 <span class="muted" data-en="(sample price)" data-bn="(স্যাম্পল মূল্য)">(স্যাম্পল মূল্য)</span></p>
+            <p data-en="Sample herbal tea item for demo. No health claim. Replace with real product details." data-bn="ডেমোর জন্য স্যাম্পল হারবাল টি। কোনো স্বাস্থ্য দাবি নেই। বাস্তব তথ্য দিয়ে বদলান।">ডেমোর জন্য স্যাম্পল হারবাল টি। কোনো স্বাস্থ্য দাবি নেই। বাস্তব তথ্য দিয়ে বদলান।</p>
+            <a class="btn small" href="https://wa.me/8801747905301?text=I%20want%20to%20order%20Herbal%20Tea%20Blend%20(SAMPLE)" target="_blank" rel="noopener" data-en="Order (Sample)" data-bn="অর্ডার (স্যাম্পল)">অর্ডার (স্যাম্পল)</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section alt">
+      <div class="container two-col">
+        <div>
+          <p class="eyebrow" data-en="About (Demo content)" data-bn="আমাদের সম্পর্কে (ডেমো কনটেন্ট)">আমাদের সম্পর্কে (ডেমো কনটেন্ট)</p>
+          <h2 data-en="A simple page for a local seller" data-bn="স্থানীয় সেলারের জন্য একটি সহজ পেজ">স্থানীয় সেলারের জন্য একটি সহজ পেজ</h2>
+          <p data-en="GreenGlow is a SAMPLE business name used in this demo. The real goal is to show how a small health & beauty seller in Dhaka can present products, answer common questions, and make ordering easier." data-bn="GreenGlow এই ডেমোতে ব্যবহৃত একটি স্যাম্পল ব্যবসার নাম। আসল উদ্দেশ্য হলো—ঢাকার একজন ছোট health & beauty সেলার কীভাবে পণ্য দেখাতে পারে, সাধারণ প্রশ্নের জবাব দিতে পারে, এবং অর্ডার সহজ করতে পারে তা দেখানো।">GreenGlow এই ডেমোতে ব্যবহৃত একটি স্যাম্পল ব্যবসার নাম। আসল উদ্দেশ্য হলো—ঢাকার একজন ছোট health & beauty সেলার কীভাবে পণ্য দেখাতে পারে, সাধারণ প্রশ্নের জবাব দিতে পারে, এবং অর্ডার সহজ করতে পারে তা দেখানো।</p>
+          <ul class="checklist">
+            <li data-en="Clear product list with prices" data-bn="দামসহ পরিষ্কার পণ্য তালিকা">দামসহ পরিষ্কার পণ্য তালিকা</li>
+            <li data-en="WhatsApp/Messenger order buttons" data-bn="WhatsApp/Messenger অর্ডার বাটন">WhatsApp/Messenger অর্ডার বাটন</li>
+            <li data-en="Mobile-friendly layout" data-bn="মোবাইল-ফ্রেন্ডলি লেআউট">মোবাইল-ফ্রেন্ডলি লেআউট</li>
+            <li data-en="Bangla + English text" data-bn="বাংলা + English লেখা">বাংলা + English লেখা</li>
+          </ul>
+        </div>
+        <div class="card note-card">
+          <h3 data-en="Honest demo note" data-bn="সৎ ডেমো নোট">সৎ ডেমো নোট</h3>
+          <p data-en="This is not a real client project. No sales numbers, no testimonials, no guaranteed results." data-bn="এটি কোনো বাস্তব ক্লায়েন্ট প্রজেক্ট নয়। কোনো বিক্রির সংখ্যা, প্রশংসা বা গ্যারান্টিড ফলাফল নেই।">এটি কোনো বাস্তব ক্লায়েন্ট প্রজেক্ট নয়। কোনো বিক্রির সংখ্যা, প্রশংসা বা গ্যারান্টিড ফলাফল নেই।</p>
+          <p data-en="Built as a sample by KMG IT Solutions for owner review." data-bn="Owner review-এর জন্য KMG IT Solutions স্যাম্পল হিসেবে তৈরি করেছে।">Owner review-এর জন্য KMG IT Solutions স্যাম্পল হিসেবে তৈরি করেছে।</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container two-col">
+        <div>
+          <p class="eyebrow" data-en="Contact / Order (Demo)" data-bn="যোগাযোগ / অর্ডার (ডেমো)">যোগাযোগ / অর্ডার (ডেমো)</p>
+          <h2 data-en="Order or ask a question" data-bn="অর্ডার করুন বা প্রশ্ন করুন">অর্ডার করুন বা প্রশ্ন করুন</h2>
+          <p data-en="This form is UI only (no backend). On a real project, it can send to WhatsApp or save to a sheet." data-bn="এই ফর্মটি শুধু UI (কোনো backend নেই)। বাস্তব প্রজেক্টে এটি WhatsApp-এ পাঠানো বা শিটে সেভ করা যাবে।">এই ফর্মটি শুধু UI (কোনো backend নেই)। বাস্তব প্রজেক্টে এটি WhatsApp-এ পাঠানো বা শিটে সেভ করা যাবে।</p>
+          <div class="contact-cards">
+            <a class="contact-card" href="https://wa.me/8801747905301?text=Hi%2C%20I%20want%20to%20order%20a%20SAMPLE%20product." target="_blank" rel="noopener"><strong>WhatsApp</strong><span>01747905301</span></a>
+            <a class="contact-card" href="https://m.me/kmgitsolution" target="_blank" rel="noopener"><strong>Messenger</strong><span>m.me/kmgitsolution</span></a>
+          </div>
+          <p class="muted" data-en="Business: KMG IT Solutions (Dhaka). Demo contact buttons use Owner-provided links." data-bn="ব্যবসা: KMG IT Solutions (Dhaka)। ডেমো কন্টাক্ট বাটন Owner দেওয়া লিংক ব্যবহার করছে।">ব্যবসা: KMG IT Solutions (Dhaka)। ডেমো কন্টাক্ট বাটন Owner দেওয়া লিংক ব্যবহার করছে।</p>
+        </div>
+        <noscript>
+          <div class="nojs-form-fallback" role="note">
+            <p><strong>JavaScript বন্ধ আছে / JavaScript is off.</strong></p>
+            <p>এই ডেমো ফর্মটি JavaScript ছাড়া ব্যবহার করা যাবে না, এবং কোনো তথ্য পাঠানো হবে না। বাস্তব যোগাযোগের জন্য WhatsApp বা Messenger ব্যবহার করুন।</p>
+            <p>This demo form is unavailable without JavaScript, and no information will be sent. Please use WhatsApp or Messenger for real contact.</p>
+            <p class="nojs-links"><a href="https://wa.me/8801747905301?text=Hi%2C%20I%20want%20to%20order%20a%20SAMPLE%20product." target="_blank" rel="noopener">WhatsApp: 01747905301</a> | <a href="https://m.me/kmgitsolution" target="_blank" rel="noopener">Messenger: m.me/kmgitsolution</a></p>
+          </div>
+        </noscript>
+        <p class="privacy-note" role="note" data-en="Demo form: do not enter real name, phone, or address. Use sample text." data-bn="ডেমো ফর্ম: আসল নাম, ফোন বা ঠিকানা দেবেন না। স্যাম্পল লেখা ব্যবহার করুন।">ডেমো ফর্ম: আসল নাম, ফোন বা ঠিকানা দেবেন না। স্যাম্পল লেখা ব্যবহার করুন।</p>
+        <form class="card form" id="demoOrderForm" novalidate aria-label="ডেমো অর্ডার ফর্ম" data-en-label="Demo order form" data-bn-label="ডেমো অর্ডার ফর্ম">
+          <label for="fieldName"><span data-en="Name" data-bn="নাম">নাম</span></label>
+          <input id="fieldName" type="text" autocomplete="name" placeholder="স্যাম্পল নাম" data-en-placeholder="Sample Name" data-bn-placeholder="স্যাম্পল নাম" aria-describedby="errName" aria-invalid="false">
+          <p class="field-error" id="errName" aria-live="polite"></p>
+          <label for="fieldPhone"><span data-en="Phone / WhatsApp number" data-bn="ফোন / WhatsApp নম্বর">ফোন / WhatsApp নম্বর</span></label>
+          <input id="fieldPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="01XXXXXXXXX (sample)" data-en-placeholder="01XXXXXXXXX (sample)" data-bn-placeholder="01XXXXXXXXX (স্যাম্পল)" aria-describedby="errPhone" aria-invalid="false">
+          <p class="field-error" id="errPhone" aria-live="polite"></p>
+          <label for="fieldProduct"><span data-en="Product (sample)" data-bn="পণ্য (স্যাম্পল)">পণ্য (স্যাম্পল)</span></label>
+          <select id="fieldProduct" aria-describedby="errProduct" aria-invalid="false">
+            <option value="Herbal Face Glow Serum (SAMPLE)">Herbal Face Glow Serum (SAMPLE)</option>
+            <option value="Nourishing Hair Oil (SAMPLE)">Nourishing Hair Oil (SAMPLE)</option>
+            <option value="Herbal Tea Blend (SAMPLE)">Herbal Tea Blend (SAMPLE)</option>
+          </select>
+          <p class="field-error" id="errProduct" aria-live="polite"></p>
+          <label for="fieldNote"><span data-en="Address / Note (optional)" data-bn="ঠিকানা / নোট (ঐচ্ছিক)">ঠিকানা / নোট (ঐচ্ছিক)</span></label>
+          <textarea id="fieldNote" rows="3" placeholder="স্যাম্পল ঠিকানা / নোট" data-en-placeholder="Sample address / note" data-bn-placeholder="স্যাম্পল ঠিকানা / নোট" aria-describedby="errNote"></textarea>
+          <p class="field-error" id="errNote" aria-live="polite"></p>
+          <p class="demo-form-note" role="note" data-en="This demo does not save or send your data anywhere. Nothing goes to a server or to WhatsApp. Do not enter real details." data-bn="এই ডেমো আপনার তথ্য কোথাও জমা বা পাঠায় না। কোনো সার্ভারে বা WhatsApp-এ কিছু যায় না। বাস্তব তথ্য দেবেন না।">এই ডেমো আপনার তথ্য কোথাও জমা বা পাঠায় না। কোনো সার্ভারে বা WhatsApp-এ কিছু যায় না। বাস্তব তথ্য দেবেন না।</p>
+          <button class="btn primary" type="submit" data-en="Submit (Demo only — no data sent)" data-bn="সাবমিট (শুধু ডেমো — তথ্য যাবে না)">সাবমিট (শুধু ডেমো — তথ্য যাবে না)</button>
+          <p id="formMsg" class="form-msg" aria-live="polite" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p><strong>DEMO PROJECT by KMG IT Solutions</strong> — sample business, not a real client.</p>
+      <p data-en="No real products, no real orders, no testimonials, no guaranteed results." data-bn="বাস্তব পণ্য নয়, বাস্তব অর্ডার নয়, প্রশংসা নেই, গ্যারান্টিড ফলাফল নেই।">বাস্তব পণ্য নয়, বাস্তব অর্ডার নয়, প্রশংসা নেই, গ্যারান্টিড ফলাফল নেই।</p>
+      <p class="muted">© 2026 KMG IT Solutions (Demo). Dhaka, Bangladesh.</p>
+    </div>
+  </footer>
+
+  <div class="floating-cta">
+    <a class="float-btn wa" href="https://wa.me/8801747905301?text=Hi%20KMG%20IT%20Solutions%2C%20I%20saw%20your%20demo." target="_blank" rel="noopener" aria-label="WhatsApp-এ চ্যাট করুন" data-en-label="Chat on WhatsApp" data-bn-label="WhatsApp-এ চ্যাট করুন" data-en="WhatsApp" data-bn="WhatsApp">WhatsApp</a>
+    <a class="float-btn msg" href="https://m.me/kmgitsolution" target="_blank" rel="noopener" aria-label="Messenger-এ চ্যাট করুন" data-en-label="Chat on Messenger" data-bn-label="Messenger-এ চ্যাট করুন" data-en="Messenger" data-bn="Messenger">Messenger</a>
+  </div>
+  <script>
+// DEMO PROJECT by KMG IT Solutions - sample business, not a real client.
 (function () {
   function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -6,34 +253,147 @@
   const translatables = document.querySelectorAll('[data-en][data-bn]');
   const menuToggle = document.getElementById('menuToggle');
   const mainNav = document.getElementById('mainNav');
+  const form = document.getElementById('demoOrderForm');
+  const formMsg = document.getElementById('formMsg');
+
+  function currentLang() { return document.documentElement.lang === 'en' ? 'en' : 'bn'; }
+
+  function t(en, bn) { return currentLang() === 'en' ? en : bn; }
 
   function setLang(lang) {
+    const safeLang = lang === 'en' ? 'en' : 'bn';
     translatables.forEach(el => {
-      const text = el.getAttribute('data-' + lang);
-      if (text) el.textContent = text;
+      const text = el.getAttribute('data-' + safeLang);
+      if (text != null) el.textContent = text;
     });
-    document.documentElement.lang = lang === 'bn' ? 'bn' : 'en';
+    document.querySelectorAll('[data-en-placeholder][data-bn-placeholder]').forEach(el => {
+      const ph = el.getAttribute('data-' + safeLang + '-placeholder');
+      if (ph != null) el.setAttribute('placeholder', ph);
+    });
+    document.querySelectorAll('[data-en-label][data-bn-label]').forEach(el => {
+      const lbl = el.getAttribute('data-' + safeLang + '-label');
+      if (lbl != null) el.setAttribute('aria-label', lbl);
+    });
+    document.documentElement.lang = safeLang;
     langBtns.forEach(btn => {
-      const active = btn.dataset.lang === lang;
+      const active = btn.dataset.lang === safeLang;
       btn.classList.toggle('active', active);
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
-    safeSet('demo_lang', lang);
+    if (menuToggle) {
+      const open = menuToggle.getAttribute('aria-expanded') === 'true';
+      const key = open ? (safeLang === 'en' ? 'enLabelClose' : 'bnLabelClose') : (safeLang === 'en' ? 'enLabelOpen' : 'bnLabelOpen');
+      const label = menuToggle.dataset[key];
+      if (label) menuToggle.setAttribute('aria-label', label);
+    }
+    if (formMsg && formMsg.dataset.state === 'error') {
+      formMsg.textContent = t('Please fix the highlighted fields. This demo does not save your data on any server.', 'হাইলাইট করা ঘরগুলো ঠিক করুন। এই ডেমো আপনার তথ্য কোনো সার্ভারে জমা করে না।');
+    } else if (formMsg && formMsg.dataset.state === 'success') {
+      formMsg.textContent = t('This demo does not save or send your data anywhere. Nothing goes to a server or to WhatsApp. Do not enter real details.', 'এই ডেমো আপনার তথ্য কোথাও জমা বা পাঠায় না। কোনো সার্ভারে বা WhatsApp-এ কিছু যায় না। বাস্তব তথ্য দেবেন না।');
+    }
+    safeSet('demo_lang', safeLang);
   }
 
   langBtns.forEach(btn => btn.addEventListener('click', () => setLang(btn.dataset.lang)));
 
+  function setMenu(open) {
+    if (!menuToggle || !mainNav) return;
+    mainNav.classList.toggle('open', open);
+    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    const lang = currentLang();
+    const key = open ? (lang === 'en' ? 'enLabelClose' : 'bnLabelClose') : (lang === 'en' ? 'enLabelOpen' : 'bnLabelOpen');
+    const label = menuToggle.dataset[key];
+    if (label) menuToggle.setAttribute('aria-label', label);
+  }
+
   if (menuToggle && mainNav) {
     menuToggle.addEventListener('click', () => {
-      const open = mainNav.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      const open = menuToggle.getAttribute('aria-expanded') === 'true';
+      setMenu(!open);
     });
-    mainNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-      mainNav.classList.remove('open');
-      menuToggle.setAttribute('aria-expanded', 'false');
-    }));
+    mainNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+        setMenu(false);
+        menuToggle.focus();
+      }
+    });
+  }
+
+  function showError(id, message) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = message;
+  }
+  function clearErrors() {
+    ['errName','errPhone','errProduct','errNote'].forEach(id => showError(id, ''));
+    ['fieldName','fieldPhone','fieldProduct','fieldNote'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) { el.classList.remove('input-invalid'); el.removeAttribute('aria-invalid'); if (id !== 'fieldNote') el.setAttribute('aria-invalid','false'); }
+    });
+    if (formMsg) { formMsg.textContent = ''; formMsg.classList.remove('error'); formMsg.dataset.state = ''; }
+  }
+  function markInvalid(id, errId, message) {
+    const el = document.getElementById(id);
+    if (el) { el.classList.add('input-invalid'); el.setAttribute('aria-invalid','true'); }
+    showError(errId, message);
+    return el;
+  }
+
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      clearErrors();
+      const name = (document.getElementById('fieldName') || {}).value || '';
+      const phone = (document.getElementById('fieldPhone') || {}).value || '';
+      const product = (document.getElementById('fieldProduct') || {}).value || '';
+      const nameTrim = name.trim();
+      const phoneTrim = phone.trim();
+      let firstInvalid = null;
+
+      if (!nameTrim) {
+        const el = markInvalid('fieldName', 'errName', t('Please enter your name.', 'আপনার নাম লিখুন।'));
+        firstInvalid = firstInvalid || el;
+      } else if (nameTrim.length < 2) {
+        const el = markInvalid('fieldName', 'errName', t('Name is too short.', 'নামটি খুব ছোট।'));
+        firstInvalid = firstInvalid || el;
+      }
+
+      if (!phoneTrim) {
+        const el = markInvalid('fieldPhone', 'errPhone', t('Please enter a phone or WhatsApp number.', 'ফোন বা WhatsApp নম্বর লিখুন।'));
+        firstInvalid = firstInvalid || el;
+      }
+
+      if (!product) {
+        const el = markInvalid('fieldProduct', 'errProduct', t('Please select a sample product.', 'একটি স্যাম্পল পণ্য নির্বাচন করুন।'));
+        firstInvalid = firstInvalid || el;
+      }
+
+      if (firstInvalid) {
+        if (formMsg) {
+          formMsg.classList.add('error');
+          formMsg.dataset.state = 'error';
+          formMsg.textContent = t('Please fix the highlighted fields. This demo does not save your data on any server.', 'হাইলাইট করা ঘরগুলো ঠিক করুন। এই ডেমো আপনার তথ্য কোনো সার্ভারে জমা করে না।');
+        }
+        if (firstInvalid.focus) firstInvalid.focus();
+        return false;
+      }
+
+      // Demo only: do not send, store, or expose entered data.
+      ['fieldName','fieldPhone','fieldNote'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+      const prod = document.getElementById('fieldProduct'); if (prod) prod.selectedIndex = 0;
+      clearErrors();
+      if (formMsg) {
+        formMsg.classList.remove('error');
+        formMsg.dataset.state = 'success';
+        formMsg.textContent = t('This demo does not save or send your data anywhere. Nothing goes to a server or to WhatsApp. Do not enter real details.', 'এই ডেমো আপনার তথ্য কোথাও জমা বা পাঠায় না। কোনো সার্ভারে বা WhatsApp-এ কিছু যায় না। বাস্তব তথ্য দেবেন না।');
+      }
+      return false;
+    });
   }
 
   const saved = safeGet('demo_lang');
-  if (saved === 'en' || saved === 'bn') setLang(saved);
+  if (saved === 'en' || saved === 'bn') setLang(saved); else setLang('bn');
 })();
+  </script>
+</body>
+  </html>
