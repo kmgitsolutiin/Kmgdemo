@@ -1,0 +1,39 @@
+(function () {
+  function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  const langBtns = document.querySelectorAll('.lang-btn');
+  const translatables = document.querySelectorAll('[data-en][data-bn]');
+  const menuToggle = document.getElementById('menuToggle');
+  const mainNav = document.getElementById('mainNav');
+
+  function setLang(lang) {
+    translatables.forEach(el => {
+      const text = el.getAttribute('data-' + lang);
+      if (text) el.textContent = text;
+    });
+    document.documentElement.lang = lang === 'bn' ? 'bn' : 'en';
+    langBtns.forEach(btn => {
+      const active = btn.dataset.lang === lang;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    safeSet('demo_lang', lang);
+  }
+
+  langBtns.forEach(btn => btn.addEventListener('click', () => setLang(btn.dataset.lang)));
+
+  if (menuToggle && mainNav) {
+    menuToggle.addEventListener('click', () => {
+      const open = mainNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    mainNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      mainNav.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }));
+  }
+
+  const saved = safeGet('demo_lang');
+  if (saved === 'en' || saved === 'bn') setLang(saved);
+})();
